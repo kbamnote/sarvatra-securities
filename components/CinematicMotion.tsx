@@ -1,6 +1,7 @@
 'use client';
 import {useEffect} from 'react';
 import gsap from 'gsap';
+import SectionNavigation from './SectionNavigation';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 export default function CinematicMotion(){useEffect(()=>{gsap.registerPlugin(ScrollTrigger);const mm=gsap.matchMedia();mm.add('(prefers-reduced-motion: no-preference)',()=>{const ctx=gsap.context(()=>{
  const hero = document.querySelector<HTMLElement>('.handover');
@@ -19,7 +20,7 @@ export default function CinematicMotion(){useEffect(()=>{gsap.registerPlugin(Scr
      };
    }
    const timeline = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{
-     trigger:hero,start:'top top',end:'bottom bottom',scrub:.35,invalidateOnRefresh:true
+     id:'handover-story',trigger:hero,start:'top top',end:'bottom bottom',scrub:.35,invalidateOnRefresh:true
    }});
    timeline.to('.handover-copy',{autoAlpha:0,y:-18,duration:.18},0)
      .fromTo(book,{
@@ -41,6 +42,6 @@ export default function CinematicMotion(){useEffect(()=>{gsap.registerPlugin(Scr
  const serviceSection=document.querySelector<HTMLElement>('.cine-services');if(serviceSection){const panels=Array.from(serviceSection.querySelectorAll<HTMLElement>('.service-step'));const frames=Array.from(serviceSection.querySelectorAll<HTMLElement>('.service-scene'));const nav=Array.from(serviceSection.querySelectorAll<HTMLElement>('.service-indicator'));panels.forEach((panel,i)=>{ScrollTrigger.create({trigger:panel,start:'top 64%',end:'bottom 64%',onToggle:self=>{if(!self.isActive)return;frames.forEach((f,n)=>gsap.to(f,{opacity:n===i?1:0,duration:.38,overwrite:true,ease:'power2.inOut'}));nav.forEach((b,n)=>b.classList.toggle('active',i===n));serviceSection.dataset.active=String(i+1).padStart(2,'0');}});});}
  const why=document.querySelector<HTMLElement>('.cine-why');if(why){const items=Array.from(why.querySelectorAll<HTMLElement>('.trust-line'));const image=why.querySelector('.why-image');const tl=gsap.timeline({scrollTrigger:{trigger:why,start:'top top',end:'bottom bottom',scrub:.5}});tl.to(image,{scale:1.18,xPercent:4,duration:1},0);const backgrounds=Array.from(why.querySelectorAll<HTMLElement>('.why-environment'));backgrounds.forEach((bg,i)=>{if(i>0)tl.fromTo(bg,{opacity:0,scale:1.06},{opacity:1,scale:1.13,duration:.20,ease:'none'},i*.24);});items.forEach((item,i)=>{tl.fromTo(item,{opacity:.3,x:0},{opacity:1,x:12,duration:.09,ease:'none'},i*.145);if(i>0)tl.to(items[i-1],{opacity:.55,x:0,duration:.1},i*.145);});}
  const cta=document.querySelector<HTMLElement>('.cine-contact');if(cta){gsap.fromTo('.closing-photo',{scale:1.16,filter:'brightness(.55)'},{scale:1,filter:'brightness(1.04)',ease:'none',scrollTrigger:{trigger:cta,start:'top bottom',end:'bottom bottom',scrub:true}});}
- });return()=>{ctx.revert();document.querySelector('.handover')?.classList.remove('writing-scene');};});mm.add('(min-width:900px) and (prefers-reduced-motion: no-preference)',()=>{const track=document.querySelector<HTMLElement>('.journey-track'),outer=document.querySelector<HTMLElement>('.cine-industries');if(!track||!outer)return;const distance=()=>Math.max(0,track.scrollWidth-innerWidth);const tween=gsap.to(track,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:outer,start:'top top',end:()=>'+='+Math.max(500,distance()),pin:true,scrub:.85,invalidateOnRefresh:true}});return()=>{tween.scrollTrigger?.kill();tween.kill();};});return()=>mm.revert();},[]);return null;}
+ });return()=>{ctx.revert();document.querySelector('.handover')?.classList.remove('writing-scene');};});mm.add('(min-width:900px) and (prefers-reduced-motion: no-preference)',()=>{const track=document.querySelector<HTMLElement>('.journey-track'),outer=document.querySelector<HTMLElement>('.cine-industries');if(!track||!outer)return;const distance=()=>Math.max(0,track.scrollWidth-innerWidth);const tween=gsap.to(track,{x:()=>-distance(),ease:'none',scrollTrigger:{id:'industry-story',trigger:outer,start:'top top',end:()=>'+='+Math.max(500,distance()),pin:true,scrub:.85,invalidateOnRefresh:true}});return()=>{tween.scrollTrigger?.kill();tween.kill();};});return()=>mm.revert();},[]);return <SectionNavigation/>;}
 
 

@@ -65,3 +65,12 @@
 @media(prefers-reduced-motion:reduce) and (min-width:900px){
   .service-mobile-image{height:auto;aspect-ratio:4/5;object-fit:contain;background:#111216}
 }
+
+.hiring-section{background:#111216;border-block:1px solid var(--line)}
+.hiring-layout{align-items:center}
+.hiring-locations{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:14px;color:#aaa}
+.hiring-locations strong{color:#fff;font-size:18px}
+.hiring-photo{display:block;width:100%;height:clamp(190px,21vw,300px);object-fit:cover;object-position:center 28%;margin-top:26px}
+.hiring-layout .form-panel>p{margin:0 0 24px;color:#aeb0b5}
+.hiring-layout .form-status a{display:inline-block;margin-top:8px}
+@media(max-width:899px){.hiring-photo{max-height:260px}.hiring-layout{gap:25px}}

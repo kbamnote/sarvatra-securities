@@ -1,4 +1,4 @@
-# Sarvatra Security & Facility Services
+# Sarvatra Security Services
 
 A detailed SEO-oriented Next.js App Router site with a cinematic scroll experience, red/black/silver branding, four service pages, local business metadata, responsive layout, and a WhatsApp-based quotation flow.
 
